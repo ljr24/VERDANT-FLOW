@@ -1,0 +1,11 @@
+{
+  "envId": "myself-share-d6gkzhkj092770ddb",
+  "$schema": "https://static.cloudbase.net/cli/cloudbaserc.schema.json",
+  "app": {
+    "serviceName": "verdant-flow",
+    "framework": "static",
+    "installCommand": "node --version",
+    "buildCommand": "node --version",
+    "outputDir": "public"
+  }
+}

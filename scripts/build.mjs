@@ -165,6 +165,12 @@ await adaptModule('About', input => replace(
 ));
 app = replace(app, '_this.layers.hit.shader.set("uAlpha",0)', '_this.layers.hit.visible=!1,_this.layers.hit.shader.set("uAlpha",0)', '隐藏未启用的 CleanRoom 点击热区');
 app = replace(app, '(function onClick(e){open(url,"_self")})', '(function onClick(){})', '禁用未启用的 CleanRoom 跳转');
+app = replace(
+  app,
+  'async function sendMessage(message){await _this.wait((_=>!AppState.get("InteractAIAssistant/isThinking"))),AppState.set("InteractAIAssistant/isThinking",!0),_project&&(message=`I\'m looking at ${_project}. `+message),await async function createMessage(content){_thread_id||await getThread();let response=await post(`${BACKEND_URL}/createMessage`,{threadId:_thread_id,content:content},{headers:{"Content-Type":"application/json"}}),{message:message}=await response;return message}(message),await async function createRun(){_thread_id||await getThread();let response=await post(`${BACKEND_URL}/createRun`,{threadId:_thread_id},{headers:{"Content-Type":"application/json"}}),{slug:slug}=await response;_slug=slug}();let text=await async function listMessage(){_thread_id||await getThread();let response=await post(`${BACKEND_URL}/listMessage`,{threadId:_thread_id},{headers:{"Content-Type":"application/json"}}),{text:text}=await response;return text}();return AppState.set("InteractAIAssistant/isThinking",!1),_slug&&(AppState.set("CMSData/slug",{slug:_slug,message:text},!0),_slug=""),text}',
+  'async function sendMessage(message){await _this.wait((_=>!AppState.get("InteractAIAssistant/isThinking")));AppState.set("InteractAIAssistant/isThinking",!0);const q=String(message||"").trim().toLowerCase().replace("学业","study").replace("生活","life").replace("阅微","yuewei").replace("书录","yuewei").replace("社交","social");const list=window.CMS_DATA?.projects||[];const terms=q.split(/[\\s,，。]+/).filter(Boolean);const best=list.map((p=>{const hay=`${p.title||""} ${p.clientName||""} ${p.tags||""} ${p.body||""}`.toLowerCase();const score=terms.reduce(((n,t)=>n+(hay.includes(t)?((p.title||"").toLowerCase().includes(t)?5:2):0)),0);return{p,score}})).sort(((a,b)=>b.score-a.score||a.p.priority-b.p.priority))[0]?.p;const text=best?.body||"未找到匹配作品";if(best?.perma){AppState.set("CMSData/slug",{slug:best.perma,message:text},!0)}AppState.set("InteractAIAssistant/isThinking",!1);return text}',
+  '纯前端本地搜索替代后端 /api/assistant'
+);
 await write('assets/js/app.1780406240914.js', app);
 
 let html = await fs.readFile(path.join(reference, 'index.html'), 'utf8');
@@ -176,6 +182,7 @@ html = html.replaceAll('Active Theory · Creative Digital Experiences', `${brand
 const bootBridge = await buildBoot(root, write);
 html = html.replace('<head>', '<head>' + bootBridge);
 await write('index.html', html);
+await write('404.html', html);
 
 const uil = JSON.parse(await fs.readFile(path.join(frozen, 'uil.1780406240914.json'), 'utf8'));
 const changedUIL = [];
