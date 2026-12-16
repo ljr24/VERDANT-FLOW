@@ -5,7 +5,7 @@ export const slogan = 'Like water, where life flourishes.';
 // Personal portfolio chapters split into Study (学业) and Life (生活).
 const chapters = [
   ['YUEWEI', 'c8b496', 'Life', '阅微书录 · 百本阅读计划。「走出许久，回头看，我的根终究是中国文化。」', 'https://bookself-myself-share-d6gkzhkj092770ddb.webapps.tcloudbase.com/#archive'],
-  ['SOCIAL MEMORY', '9ab08e', 'Life', 'Social Memory · 爱人如爱花，让关系自然生长。纯本地运行的个人关系记忆与沟通辅助画册，融合水彩庭院漫步与 Three.js 真三维案头立体花册，记录 5 层动态人物档案与关系生长。（安装包网盘提取码：epf8）', 'https://pan.baidu.com/s/1uA1CMqgvnqNI2vJ3l9FK7g?pwd=epf8', '/assets/videos/social-memory.mp4'],
+  ['SOCIAL MEMORY', '9ab08e', 'Life', '爱人如爱花，让关系自然生长。一本陪你珍藏重要之人的水彩立体花册——轻轻收存日常里的只言片语、照片与纪念日，在需要时给你贴心的关怀提醒与回复灵感，让每一段珍贵关系都有迹可循。（网盘提取码：epf8）', 'https://pan.baidu.com/s/1uA1CMqgvnqNI2vJ3l9FK7g?pwd=epf8', '/assets/videos/social-memory.mp4'],
   ['Fracture', 'afa6bf', 'Study', 'Ambition does not belong to science alone. Knowledge becomes a perspective: the same horizon can reveal very different intentions.'],
   ['The Dream', 'b7c6a6', 'Life', 'What if pain could be kept outside a dream? Imagining a refuge and understanding the tenderness and cost behind every wish.'],
   ['The Subjects', '9cbbc1', 'Study', 'Beyond the promise of peace, responsibility begins when we see the people and stories inside every number.'],
