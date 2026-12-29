@@ -184,6 +184,7 @@ const bootBridge = await buildBoot(root, write);
 html = html.replace('<head>', '<head>' + bootBridge);
 await write('index.html', html);
 await write('404.html', html);
+await write('work/momiji/index.html', html.replace('<head>', '<head><script>history.replaceState(null,"","/work/momiji"+location.search+location.hash)</script>'));
 
 const uil = JSON.parse(await fs.readFile(path.join(frozen, 'uil.1780406240914.json'), 'utf8'));
 const changedUIL = [];
