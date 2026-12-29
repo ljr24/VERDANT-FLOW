@@ -65,7 +65,7 @@ await adaptModule('WorkDetailContent', input => {
   let out = replace(input, '_this.video=document.createElement("video")', '_this.video=document.createElement("img"),_this.video.play=_=>{},_this.video.pause=_=>{},_this.video.alt="Verdant Flow archive",_this.video.style.maxHeight="100%",_this.video.style.objectFit="contain"', '详情全屏原图');
   out = replace(out, '"Close Video"', '"Close Image"', '全屏关闭标签');
   out = replace(out, '"Open fullscreen video"', '"Open fullscreen image"', '全屏打开标签');
-  out = replace(out, 'color:color})=>{_this.layers.title.setText(title)', 'color:color,thumbnailURL:thumbnailURL})=>{_this.video.src=thumbnailURL;_this.video.alt=title;_this.currentProjectURL=projectURL;const _proj=window.CMS_DATA?.projects?.find(p=>p.title===title);_this.currentDemoVideo=_proj?.demoVideo||"";if(_this.playButton)_this.playButton.style.display=_this.currentDemoVideo?"inline-block":"none";if(_this.visitButton)_this.visitButton.textContent=(projectURL||"").includes("pan.baidu.com")?"下载安装包 ↗":"访问网站 ↗";_this.layers.title.setText(title)', '详情绑定当前原图、外链与演示视频');
+  out = replace(out, 'color:color})=>{_this.layers.title.setText(title)', 'color:color,thumbnailURL:thumbnailURL})=>{_this.video.src=thumbnailURL;_this.video.alt=title;_this.currentProjectURL=projectURL;const _proj=window.CMS_DATA?.projects?.find(p=>p.title===title);_this.currentDemoVideo=_proj?.demoVideo||"";if(_this.playButton)_this.playButton.style.display=_this.currentDemoVideo?"inline-block":"none";if(_this.visitButton)_this.visitButton.textContent=(projectURL||"").endsWith("/momiji/index.html")?"打开互动版 ↗":(projectURL||"").includes("pan.baidu.com")?"下载安装包 ↗":"访问网站 ↗";_this.visitButton.setAttribute("aria-label",_this.visitButton.textContent.replace(" ↗",""));_this.layers.title.setText(title)', '详情绑定当前原图、外链与演示视频');
   out = replace(out, 'let camera=await _this.get("WorkDetail/camera");', '_this.actionBar=document.createElement("div");_this.actionBar.style.cssText="position:fixed;right:24px;bottom:28px;z-index:1000;display:none;gap:10px;align-items:center";_this.playButton=document.createElement("button");_this.playButton.textContent="播放演示视频 ▶";_this.playButton.setAttribute("aria-label","播放演示视频");_this.playButton.style.cssText="background:#16241ecc;border:1px solid #9ab08e99;color:#f2f6f0;padding:12px 18px;font:13px MiSans,sans-serif;letter-spacing:.08em;cursor:pointer;backdrop-filter:blur(6px)";_this.playButton.style.display="none";_this.visitButton=document.createElement("button");_this.visitButton.textContent="访问网站 ↗";_this.visitButton.setAttribute("aria-label","访问网站");_this.visitButton.style.cssText="background:#0b1214cc;border:1px solid #ffffff55;color:#eee;padding:12px 18px;font:13px MiSans,sans-serif;letter-spacing:.08em;cursor:pointer;backdrop-filter:blur(6px)";_this.actionBar.append(_this.playButton,_this.visitButton);document.body.appendChild(_this.actionBar);_this.demoOverlay=document.createElement("div");_this.demoOverlay.style.cssText="position:fixed;inset:0;z-index:10000;background:#070a0ae6;display:none;align-items:center;justify-content:center;padding:32px;backdrop-filter:blur(8px)";_this.demoClose=document.createElement("button");_this.demoClose.textContent="✕ 关闭";_this.demoClose.style.cssText="position:absolute;top:24px;right:28px;background:#ffffff14;border:1px solid #ffffff44;color:#f5f5f5;padding:8px 16px;font:13px MiSans,sans-serif;letter-spacing:.08em;cursor:pointer";_this.demoPlayer=document.createElement("video");_this.demoPlayer.controls=true;_this.demoPlayer.playsInline=true;_this.demoPlayer.preload="metadata";_this.demoPlayer.style.cssText="max-width:min(92vw,1280px);max-height:84vh;border-radius:8px;background:#000;box-shadow:0 24px 80px #000000cc;outline:none";_this.closeDemo=_=>{_this.demoPlayer.pause();_this.demoOverlay.style.display="none"};_this.demoClose.onclick=_this.closeDemo;_this.demoOverlay.onclick=e=>{if(e.target===_this.demoOverlay)_this.closeDemo()};addEventListener("keydown",e=>{if(e.key==="Escape"&&_this.demoOverlay.style.display==="flex")_this.closeDemo()});_this.demoOverlay.append(_this.demoClose,_this.demoPlayer);document.body.appendChild(_this.demoOverlay);_this.playButton.onclick=_=>{if(!_this.currentDemoVideo)return;if(_this.demoPlayer.getAttribute("src")!==_this.currentDemoVideo){_this.demoPlayer.src=_this.currentDemoVideo}_this.demoOverlay.style.display="flex";_this.demoPlayer.play().catch(()=>{})};_this.visitButton.onclick=_=>{_this.currentProjectURL&&window.open(_this.currentProjectURL,"_blank","noopener,noreferrer")};_this.bind("Router/state",(route=>{const inWork=Boolean(route&&route.includes("work/"));_this.actionBar.style.display=inWork?"flex":"none";if(!inWork)_this.closeDemo()}));let camera=await _this.get("WorkDetail/camera");', '右下角增加演示视频播放弹窗与直达按钮');
   return replace(out, 'projectURL&&_this.set("ChatDOM/updateLink",{title:"Project Link",href:projectURL,animated:!0,delay:900}),', '', '移除左侧冗余的 VISIT PROJECT 链接');
 });
@@ -217,6 +217,27 @@ await write('local/geo.json', JSON.stringify({ location: { countryCode: 'CN' } }
 
 // Preserve all fourteen selected PRTS originals byte-for-byte.
 for (const file of await fs.readdir(originals)) await write(`assets/rhine/${file}`, await fs.readFile(path.join(originals, file)));
+// Package only the standalone wallpaper and its license, never the project directory.
+const momiji = path.join(root, '..', 'Auto_Live2d', 'Momiji', '壁纸');
+const wallpaper = path.join(momiji, 'index.html');
+if (await fs.stat(wallpaper).then(s => s.isFile(), () => false)) {
+  let html = await fs.readFile(wallpaper, 'utf8');
+  const start = html.indexOf('const banks=') + 'const banks='.length;
+  const end = html.indexOf('};', start) + 1;
+  const banks = JSON.parse(html.slice(start, end));
+  for (const [key, data] of Object.entries(banks)) {
+    if (!data.startsWith('data:image/png;base64,')) continue;
+    const bytes = Buffer.from(data.split(',')[1], 'base64');
+    const name = sha(bytes).slice(0,16) + '.png';
+    await write('momiji/' + name, bytes);
+    banks[key] = './' + name;
+  }
+  html = html.slice(0,start) + JSON.stringify(banks) + html.slice(end);
+  html = html.replace('<output></output>', '<output aria-live="polite">正在加载红叶·水镜…</output>')
+    .replace('window.ready=!0', 'document.querySelector("output").textContent="",window.ready=!0');
+  await write('momiji/index.html', html);
+  await write('momiji/第三方许可.txt', await fs.readFile(path.join(momiji, '第三方许可.txt')));
+}
 const videosDir = path.join(root, 'src/assets/videos');
 try {
   for (const file of await fs.readdir(videosDir)) await write(`assets/videos/${file}`, await fs.readFile(path.join(videosDir, file)));

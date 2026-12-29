@@ -6,7 +6,7 @@ export const slogan = 'Like water, where life flourishes.';
 const chapters = [
   ['YUEWEI', 'c8b496', 'Life', '阅微书录 · 百本阅读计划。「走出许久，回头看，我的根终究是中国文化。」', 'https://bookself-myself-share-d6gkzhkj092770ddb.webapps.tcloudbase.com/#archive'],
   ['SOCIAL MEMORY', '9ab08e', 'Life', '爱人如爱花，让关系自然生长。一本陪你珍藏重要之人的水彩立体花册——轻轻收存日常里的只言片语、照片与纪念日，在需要时给你贴心的关怀提醒与回复灵感，让每一段珍贵关系都有迹可循。（网盘提取码：epf8）', 'https://pan.baidu.com/s/1uA1CMqgvnqNI2vJ3l9FK7g?pwd=epf8', '/assets/videos/social-memory.mp4'],
-  ['Fracture', 'afa6bf', 'Study', 'Ambition does not belong to science alone. Knowledge becomes a perspective: the same horizon can reveal very different intentions.'],
+  ['LIVE2D AUTORIG', 'c9533e', 'Study', '一张插画，如何变成能回应你的 Live2D 角色？基于开源项目 Live2D AutoRig，我用 AI 拆分图层、补绘遮挡区域，再用脚本自动生成网格和动作绑定，逐帧校正表情与姿态。打开示例《红叶·水镜》，按 M 让角色的目光跟随指针，双击画面收伞或撑伞。', '/momiji/index.html', '/assets/videos/momiji.mp4'],
   ['The Dream', 'b7c6a6', 'Life', 'What if pain could be kept outside a dream? Imagining a refuge and understanding the tenderness and cost behind every wish.'],
   ['The Subjects', '9cbbc1', 'Study', 'Beyond the promise of peace, responsibility begins when we see the people and stories inside every number.'],
   ['Awakening', 'c1b49f', 'Life', 'A future cannot be given without the freedom to choose it. Waking returns uncertainty and possibility to the people who live with them.'],
@@ -22,7 +22,7 @@ const chapters = [
 const files = ['Avg_38_i04.png','Avg_38_i09.png','Avg_38_i03.png','Avg_29_i06.png','Avg_29_i03.png','Avg_29_i07.png','Avg_29_i10.png','Avg_38_i06.png','Avg_38_i10.png','Avg_38_i08.png','Avg_29_i12.png','Avg_38_i12.png','Avg_38_i05.png','Avg_38_i13.png'];
 export const studies = chapters.map(([name, uiColor, tags, description, projectURL, demoVideo], index) => {
   const number = String(index + 1).padStart(2, '0');
-  const slug = name.toLowerCase().replaceAll(' ', '-');
+  const slug = name === 'LIVE2D AUTORIG' ? 'momiji' : name.toLowerCase().replaceAll(' ', '-');
   const thumbnail = `/assets/rhine/${number}.png`;
   return {
     id: `work-${number}`, name, slug, description, uiColor, tags,
